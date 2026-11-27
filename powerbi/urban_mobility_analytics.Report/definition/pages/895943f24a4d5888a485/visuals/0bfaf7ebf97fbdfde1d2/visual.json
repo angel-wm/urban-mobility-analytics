@@ -23,11 +23,11 @@
                       "Entity": "marts fact_trip"
                     }
                   },
-                  "Property": "Average Trip Distance"
+                  "Property": "Median Trip Distance"
                 }
               },
-              "queryRef": "marts fact_trip.Average Trip Distance",
-              "nativeQueryRef": "Average Trip Distance"
+              "queryRef": "marts fact_trip.Median Trip Distance",
+              "nativeQueryRef": "Median Trip Distance"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "marts fact_trip"
                   }
                 },
-                "Property": "Average Trip Distance"
+                "Property": "Median Trip Distance"
               }
             },
             "direction": "Descending"
@@ -68,7 +68,7 @@
             }
           },
           "selector": {
-            "metadata": "marts fact_trip.Average Trip Distance"
+            "metadata": "marts fact_trip.Median Trip Distance"
           }
         }
       ],
@@ -132,25 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "false"
                 }
               }
             }

@@ -39,6 +39,38 @@ The complete source Parquet file is not version-controlled. The small
 development sample is included so the database model and CI path can be
 reconstructed without loading the full monthly dataset.
 
+## Power BI dashboard
+
+The January 2025 report covers **3,475,204 NYC Yellow Taxi trips** and
+**US$89.00 million in net recorded trip amounts**. Pickups peaked at
+**18:00 local time**, averaging **8,644 trips per calendar day** at that hour.
+
+### Executive Overview
+
+Trip volume, recorded amounts, typical trip distance and duration, and the
+daily, vendor, and payment patterns behind the summary.
+
+![Executive Overview](docs/Images/dashboard_executive_overview.png)
+
+### Demand Patterns
+
+Average pickup volume by local hour and weekday. Weekday averages account
+for how many times each weekday occurs in the selected period.
+
+![Demand Patterns](docs/Images/dashboard_demand_patterns.png)
+
+### Revenue & Quality
+
+Recorded amounts by payment type and rate code, plus the conditions behind the
+quality flag rate. Missing trip attributes affected **540,149 Flex Fare
+records**, about **80%** of all flagged trips.
+
+![Revenue & Quality](docs/Images/dashboard_revenue_quality.png)
+
+Open [the Power BI project](powerbi/urban_mobility_analytics.pbip) after setting
+up PostgreSQL. See [Power BI setup and metric definitions](docs/power_bi_report.md)
+for the sample and full-month refresh paths.
+
 ## Quick start
 
 For the fastest local verification path, run the default test suite. These
@@ -128,41 +160,12 @@ Automated validation is documented separately in
 [Automated Tests](docs/automated_tests.md) and
 [Continuous Integration](docs/continuous_integration.md).
 
-## Power BI dashboard
-
-The Power BI report is version-controlled under `powerbi/` and contains three
-analytical views built on the PostgreSQL dimensional model and optimized marts.
-
-### Executive Overview
-
-High-level view of trip volume, revenue, average trip performance, vendor mix,
-payment behavior, and daily mobility trends.
-
-![Executive Overview](docs/Images/dashboard_executive_overview.png)
-
-### Demand Patterns
-
-Analysis of taxi demand across hours, day periods, weekdays, and combined
-day-hour patterns.
-
-![Demand Patterns](docs/Images/dashboard_demand_patterns.png)
-
-### Revenue & Quality
-
-Revenue composition together with transaction-quality indicators and
-operational data-quality conditions.
-
-![Revenue & Quality](docs/Images/dashboard_revenue_quality.png)
-
-The screenshots are visual evidence of the current report. The underlying
-semantic model and report definitions remain available in Power BI Project
-format under `powerbi/`.
-
 ## Documentation map
 
 | If you want to... | Read |
 | --- | --- |
 | Reconstruct the project or find operational commands | [Local Setup and Commands](docs/local_setup.md) |
+| Refresh the Power BI report, check its metrics, or update the screenshots | [Power BI Report](docs/power_bi_report.md) |
 | Understand raw ingestion, idempotency, and failure handling | [Raw Ingestion Pipeline](docs/ingestion_pipeline.md) |
 | Review quality rules and flag semantics | [Data Quality Rules](docs/data_quality_rules.md) |
 | Inspect the completed raw SQL profile | [Raw Data SQL Profile](docs/sql_raw_data_profile.md) |

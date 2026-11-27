@@ -63,11 +63,11 @@
                       "Entity": "marts fact_trip"
                     }
                   },
-                  "Property": "Total Trips"
+                  "Property": "Average Daily Trips"
                 }
               },
-              "queryRef": "marts fact_trip.Total Trips",
-              "nativeQueryRef": "Total Trips"
+              "queryRef": "marts fact_trip.Average Daily Trips",
+              "nativeQueryRef": "Average Daily Trips"
             }
           ]
         }
@@ -109,7 +109,7 @@
                               "Entity": "marts fact_trip"
                             }
                           },
-                          "Property": "Total Trips"
+                          "Property": "Average Daily Trips"
                         }
                       },
                       "FillRule": {
@@ -151,7 +151,7 @@
                 }
               }
             ],
-            "metadata": "marts fact_trip.Total Trips"
+            "metadata": "marts fact_trip.Average Daily Trips"
           }
         }
       ],
@@ -167,7 +167,7 @@
             }
           },
           "selector": {
-            "metadata": "marts fact_trip.Total Trips"
+            "metadata": "marts fact_trip.Average Daily Trips"
           }
         }
       ],
@@ -225,7 +225,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Demand by Day & Hour'"
+                  "Value": "'Average Trips by Weekday & Hour (Darker = Higher)'"
                 }
               }
             },
@@ -271,25 +271,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "false"
                 }
               }
             }

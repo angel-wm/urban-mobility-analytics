@@ -485,6 +485,11 @@ or unusable for every analysis.
 Downstream models must select records according to the requirements of each
 metric instead of automatically removing every flagged row.
 
+The Power BI report lists missing trip attributes as a separate condition and
+keeps those records in the overall quality flag rate. Its condition counts
+can overlap. See the [report metric definitions](power_bi_report.md#metric-definitions)
+for the reporting population and trip KPIs.
+
 ### Rules Not Yet Formalized
 
 The following exploratory conditions have not been implemented as definitive

@@ -115,9 +115,12 @@ table 'marts dim_date'
 		mode: import
 		source =
 				let
-				  Source = PostgreSQL.Database("localhost:5433", "mobility_db", [CreateNavigationProperties = false]),
+				  Source = ReportSource,
 				  #"Navigation 1" = Source{[Schema = "marts", Item = "dim_date"]}[Data],
-				    #"Changed Type" = Table.TransformColumnTypes(#"Navigation 1",{{"calendar_year", Int64.Type}, {"calendar_quarter", Int64.Type}, {"month_number", Int64.Type}, {"day_of_month", Int64.Type}, {"day_of_week", Int64.Type}, {"iso_week", Int64.Type}, {"is_weekend", type logical}})
+				    PeriodStart = #date(ReportIngestion[period_year], ReportIngestion[period_month], 1),
+				    PeriodEnd = Date.AddMonths(PeriodStart, 1),
+				    ReportingDates = Table.SelectRows(#"Navigation 1", each Date.From([full_date]) >= PeriodStart and Date.From([full_date]) < PeriodEnd),
+				    #"Changed Type" = Table.TransformColumnTypes(ReportingDates,{{"calendar_year", Int64.Type}, {"calendar_quarter", Int64.Type}, {"month_number", Int64.Type}, {"day_of_month", Int64.Type}, {"day_of_week", Int64.Type}, {"iso_week", Int64.Type}, {"is_weekend", type logical}})
 				in
 				  #"Changed Type"
 

@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["marts daily_mobility_summary","marts dim_date","marts dim_hour","marts dim_payment_type","marts dim_rate_code","marts dim_store_and_fwd","marts dim_vendor","marts fact_trip","marts hourly_demand_profile"]
+annotation PBI_QueryOrder = ["PostgreSQLServer","PostgreSQLDatabase","ReportSourceFile","ReportSource","ReportIngestion","marts daily_mobility_summary","marts dim_date","marts dim_hour","marts dim_payment_type","marts dim_rate_code","marts dim_store_and_fwd","marts dim_vendor","marts fact_trip","marts hourly_demand_profile"]
 
 annotation PBI_ProTooling = ["DevMode"]
 

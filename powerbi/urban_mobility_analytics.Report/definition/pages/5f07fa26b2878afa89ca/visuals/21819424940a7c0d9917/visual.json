@@ -20,19 +20,37 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "marts dim_vendor"
+                      "Entity": "marts dim_payment_type"
                     }
                   },
-                  "Property": "vendor_name"
+                  "Property": "payment_type_name"
                 }
               },
-              "queryRef": "marts dim_vendor.vendor_name",
-              "nativeQueryRef": "vendor_name",
+              "queryRef": "marts dim_payment_type.payment_type_name",
+              "nativeQueryRef": "payment_type_name",
               "active": true
             }
           ]
         },
         "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "marts fact_trip"
+                    }
+                  },
+                  "Property": "Quality Flag Rate"
+                }
+              },
+              "queryRef": "marts fact_trip.Quality Flag Rate",
+              "nativeQueryRef": "Quality Flag Rate"
+            }
+          ]
+        },
+        "Tooltips": {
           "projections": [
             {
               "field": {
@@ -61,7 +79,7 @@
                     "Entity": "marts fact_trip"
                   }
                 },
-                "Property": "Total Trips"
+                "Property": "Quality Flag Rate"
               }
             },
             "direction": "Descending"
@@ -79,7 +97,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F4C300'"
+                      "Value": "'#B7791F'"
                     }
                   }
                 }
@@ -97,13 +115,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10.5D"
-                }
-              }
             }
           }
         }
@@ -116,7 +127,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Trips by Vendor'"
+                  "Value": "'Quality Flag Rate by Payment Type'"
                 }
               }
             },
@@ -149,25 +160,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "false"
                 }
               }
             }

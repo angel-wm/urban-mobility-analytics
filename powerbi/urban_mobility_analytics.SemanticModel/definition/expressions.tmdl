@@ -1,0 +1,26 @@
+expression PostgreSQLServer = "localhost:5433" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 9dab5683-521e-4993-bbfc-44437f228fb8
+
+	annotation PBI_ResultType = Text
+
+expression PostgreSQLDatabase = "mobility_db" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 86da0d6b-68d3-4caa-9a15-ba3f538bcc52
+
+	annotation PBI_ResultType = Text
+
+expression ReportSourceFile = "yellow_tripdata_2025-01.parquet" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 82eadd2c-b529-4123-acf4-b5de8ece59ab
+
+	annotation PBI_ResultType = Text
+
+expression ReportSource = PostgreSQL.Database(PostgreSQLServer, PostgreSQLDatabase, [CreateNavigationProperties = false])
+	lineageTag: 0e41f0c9-393e-41f7-a9f7-b91c82dcaeae
+
+expression ReportIngestion =
+		let
+		    Ingestions = ReportSource{[Schema = "marts", Item = "dim_ingestion"]}[Data],
+		    Completed = Table.SelectRows(Ingestions, each [source_file_name] = ReportSourceFile and [ingestion_status] = "completed"),
+		    Latest = Table.First(Table.Sort(Completed, {{"ingestion_id", Order.Descending}}), null)
+		in
+		    if Latest = null then error ("No completed ingestion was found for " & ReportSourceFile) else Latest
+	lineageTag: f0dfed9b-f8d2-4d8c-a3ec-0c8de7c2b9f7

@@ -23,11 +23,11 @@
                       "Entity": "marts fact_trip"
                     }
                   },
-                  "Property": "Average Speed"
+                  "Property": "Median Trip Speed"
                 }
               },
-              "queryRef": "marts fact_trip.Average Speed",
-              "nativeQueryRef": "Average Speed"
+              "queryRef": "marts fact_trip.Median Trip Speed",
+              "nativeQueryRef": "Median Trip Speed"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "marts fact_trip"
                   }
                 },
-                "Property": "Average Speed"
+                "Property": "Median Trip Speed"
               }
             },
             "direction": "Descending"
@@ -68,7 +68,7 @@
             }
           },
           "selector": {
-            "metadata": "marts fact_trip.Average Speed"
+            "metadata": "marts fact_trip.Median Trip Speed"
           }
         }
       ],
@@ -132,25 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "false"
                 }
               }
             }

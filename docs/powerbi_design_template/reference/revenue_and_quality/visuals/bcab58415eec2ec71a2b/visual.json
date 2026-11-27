@@ -23,11 +23,11 @@
                       "Entity": "marts fact_trip"
                     }
                   },
-                  "Property": "Average Revenue per Trip"
+                  "Property": "Average Recorded Trip Amount"
                 }
               },
-              "queryRef": "marts fact_trip.Average Revenue per Trip",
-              "nativeQueryRef": "Average Revenue per Trip"
+              "queryRef": "marts fact_trip.Average Recorded Trip Amount",
+              "nativeQueryRef": "Average Recorded Trip Amount"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "marts fact_trip"
                   }
                 },
-                "Property": "Average Revenue per Trip"
+                "Property": "Average Recorded Trip Amount"
               }
             },
             "direction": "Descending"
@@ -68,7 +68,7 @@
             }
           },
           "selector": {
-            "metadata": "marts fact_trip.Average Revenue per Trip"
+            "metadata": "marts fact_trip.Average Recorded Trip Amount"
           }
         }
       ],
@@ -96,25 +96,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "false"
                 }
               }
             }

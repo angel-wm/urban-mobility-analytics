@@ -23,11 +23,11 @@
                       "Entity": "marts fact_trip"
                     }
                   },
-                  "Property": "Total Tips"
+                  "Property": "Recorded Tips"
                 }
               },
-              "queryRef": "marts fact_trip.Total Tips",
-              "nativeQueryRef": "Total Tips"
+              "queryRef": "marts fact_trip.Recorded Tips",
+              "nativeQueryRef": "Recorded Tips"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "marts fact_trip"
                   }
                 },
-                "Property": "Total Tips"
+                "Property": "Recorded Tips"
               }
             },
             "direction": "Descending"
@@ -68,7 +68,7 @@
             }
           },
           "selector": {
-            "metadata": "marts fact_trip.Total Tips"
+            "metadata": "marts fact_trip.Recorded Tips"
           }
         }
       ],
@@ -96,25 +96,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "false"
                 }
               }
             }

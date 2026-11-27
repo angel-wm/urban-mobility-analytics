@@ -80,8 +80,17 @@ Get-Content -Raw .\sql\ddl\01_create_raw_tables.sql |
 python -m src.ingestion.load_sample
 ```
 
-The development sample provides a small reproducible dataset for validating the
-database model without loading the complete monthly dataset.
+The sample is sufficient for database validation. To reproduce the Power BI
+screenshots, load the full January dataset before building the SQL layers.
+You can run the full-month load alongside the sample load.
+
+```powershell
+python -m src.ingestion.download_data
+python -m src.ingestion.load_month
+```
+
+See [Power BI Report](power_bi_report.md#open-and-refresh) for the filename and
+connection parameters to use after setup.
 
 ### 8. Create the staging layer
 

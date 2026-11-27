@@ -5,36 +5,13 @@ table 'marts fact_trip'
 		formatString: 0
 		lineageTag: 6bbaa5f6-2c46-4b86-8f36-a1b26dd85783
 
-	measure 'Net Revenue' = SUM('marts fact_trip'[total_amount])
+	measure 'Net Recorded Trip Amount' = SUM('marts fact_trip'[total_amount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 7a884b2a-2144-44a3-80b5-330c849299d8
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
-	measure 'Average Trip Distance' = AVERAGE('marts fact_trip'[trip_distance])
-		formatString: 0.00 "mi"
-		lineageTag: e6ea39c6-2794-4a39-bdfa-f31952f9ce8d
-
-		annotation PBI_FormatHint = {"isCustom":true}
-
-	measure 'Average Trip Duration' = AVERAGE('marts fact_trip'[trip_duration_minutes])
-		formatString: 0.00 "min"
-		lineageTag: bd5cb393-cab5-492b-a3cf-be28601d1963
-
-		annotation PBI_FormatHint = {"isCustom":true}
-
-	measure 'Average Speed' =
-			
-			CALCULATE(
-			    AVERAGE('marts fact_trip'[average_speed_mph]),
-			    'marts fact_trip'[is_valid_for_speed_analysis] = TRUE()
-			)
-		formatString: 0.00 "mph"
-		lineageTag: f669766d-6389-4b88-8e89-a7244cd6db25
-
-		annotation PBI_FormatHint = {"isCustom":true}
-
-	measure 'Total Tips' = SUM('marts fact_trip'[tip_amount])
+	measure 'Recorded Tips' = SUM('marts fact_trip'[tip_amount])
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: f92906ff-ef6c-408f-8bc7-78294154b7b4
 
@@ -103,7 +80,7 @@ table 'marts fact_trip'
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: c0b2864c-b123-4a0a-b1bb-fccaaf3a0699
 
-	measure 'Operationa Issue Rate' =
+	measure 'Operational Issue Rate' =
 			
 			DIVIDE(
 			    [Operational Issue Trips],
@@ -113,24 +90,55 @@ table 'marts fact_trip'
 		lineageTag: e335e178-bb02-447e-b64e-42732ac0028c
 
 	measure 'Average Daily Trips' =
-			
 			DIVIDE(
-			    'marts fact_trip'[Total Trips],
-			    DISTINCTCOUNT('marts dim_date'[full_date])
+			    COALESCE([Total Trips], 0),
+			    COUNTROWS(VALUES('marts dim_date'[full_date]))
 			)
-		formatString: 0.00
+		formatString: #,0
 		lineageTag: 6dd4bcc3-cec9-4eb8-b9b8-805e5b9046f6
 
-	measure 'Average Revenue per Trip' =
+	measure 'Average Recorded Trip Amount' =
 			
 			DIVIDE(
-			    [Net Revenue],
+			    [Net Recorded Trip Amount],
 			    [Total Trips]
 			)
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: d915f0b6-04e0-404f-8c7b-0d172093479c
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Median Trip Distance' =
+			CALCULATE(
+			    MEDIAN('marts fact_trip'[trip_distance]),
+			    'marts fact_trip'[trip_distance] >= 0
+			)
+		formatString: 0.00 "mi"
+		lineageTag: ba34da79-2438-4451-9297-99cb65747470
+
+	measure 'Median Trip Duration' =
+			CALCULATE(
+			    MEDIAN('marts fact_trip'[trip_duration_minutes]),
+			    'marts fact_trip'[trip_duration_minutes] > 0
+			)
+		formatString: 0.00 "min"
+		lineageTag: 6731300b-5380-4f4e-a626-bdb2d6d99f3e
+
+	measure 'Median Trip Speed' =
+			CALCULATE(
+			    MEDIAN('marts fact_trip'[average_speed_mph]),
+			    'marts fact_trip'[is_valid_for_speed_analysis] = TRUE()
+			)
+		formatString: 0.00 "mph"
+		lineageTag: 9581788e-65a9-47e8-a0cd-04f2cf86d606
+
+	measure 'Missing Trip Attributes' =
+			CALCULATE(
+			    [Total Trips],
+			    'marts fact_trip'[has_missing_trip_attributes] = TRUE()
+			)
+		formatString: #,0
+		lineageTag: 8374b658-efb3-4a0e-bc27-d10aad70ae24
 
 	column pickup_date_key
 		dataType: int64
@@ -345,14 +353,21 @@ table 'marts fact_trip'
 
 		annotation SummarizationSetBy = Automatic
 
+	column has_missing_trip_attributes
+		dataType: boolean
+		isHidden
+		lineageTag: d6f37716-39f1-4a48-9074-186b5e331470
+		summarizeBy: none
+		sourceColumn: has_missing_trip_attributes
+
 	partition 'marts fact_trip' = m
 		mode: import
 		source =
 				let
-				  Source = PostgreSQL.Database("localhost:5433", "mobility_db", [CreateNavigationProperties = false]),
+				  Source = ReportSource,
 				  #"Navigation 1" = Source{[Schema = "marts", Item = "fact_trip"]}[Data],
-				    #"Filtered Rows" = Table.SelectRows(#"Navigation 1", each ([ingestion_id] = 7) and ([is_pickup_outside_expected_period] = false)),
-				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"pickup_date_key", "pickup_hour_key", "vendor_key", "rate_code_key", "payment_type_key", "store_and_fwd_key", "passenger_count", "trip_distance", "trip_duration_minutes", "average_speed_mph", "fare_amount", "tip_amount", "total_amount", "is_negative_transaction", "has_operational_issue", "has_suspicious_condition", "has_any_quality_flag", "is_valid_for_speed_analysis"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Navigation 1", each ([ingestion_id] = ReportIngestion[ingestion_id]) and ([is_pickup_outside_expected_period] = false)),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"pickup_date_key", "pickup_hour_key", "vendor_key", "rate_code_key", "payment_type_key", "store_and_fwd_key", "passenger_count", "trip_distance", "trip_duration_minutes", "average_speed_mph", "fare_amount", "tip_amount", "total_amount", "is_negative_transaction", "has_operational_issue", "has_missing_trip_attributes", "has_suspicious_condition", "has_any_quality_flag", "is_valid_for_speed_analysis"}),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Other Columns",{{"pickup_hour_key", Int64.Type}, {"vendor_key", Int64.Type}, {"rate_code_key", Int64.Type}, {"payment_type_key", Int64.Type}, {"store_and_fwd_key", Int64.Type}, {"passenger_count", Int64.Type}, {"trip_distance", type number}, {"fare_amount", Currency.Type}, {"tip_amount", Currency.Type}, {"total_amount", Currency.Type}, {"is_negative_transaction", type logical}, {"has_operational_issue", type logical}, {"has_suspicious_condition", type logical}, {"has_any_quality_flag", type logical}, {"is_valid_for_speed_analysis", type logical}})
 				in
 				  #"Changed Type"

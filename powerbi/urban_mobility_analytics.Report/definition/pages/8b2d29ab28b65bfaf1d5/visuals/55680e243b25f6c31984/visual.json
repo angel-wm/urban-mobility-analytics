@@ -42,11 +42,11 @@
                       "Entity": "marts fact_trip"
                     }
                   },
-                  "Property": "Total Trips"
+                  "Property": "Average Daily Trips"
                 }
               },
-              "queryRef": "marts fact_trip.Total Trips",
-              "nativeQueryRef": "Total Trips"
+              "queryRef": "marts fact_trip.Average Daily Trips",
+              "nativeQueryRef": "Average Daily Trips"
             }
           ]
         }
@@ -91,7 +91,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Trips by Day of Week'"
+                  "Value": "'Average Trips per Day by Weekday'"
                 }
               }
             },
@@ -148,60 +148,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
-                }
-              }
-            },
-            "angle": {
-              "expr": {
-                "Literal": {
-                  "Value": "45L"
-                }
-              }
-            },
-            "shadowDistance": {
-              "expr": {
-                "Literal": {
-                  "Value": "10L"
-                }
-              }
-            },
-            "shadowBlur": {
-              "expr": {
-                "Literal": {
-                  "Value": "10L"
-                }
-              }
-            },
-            "shadowSpread": {
-              "expr": {
-                "Literal": {
-                  "Value": "3L"
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "70L"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }

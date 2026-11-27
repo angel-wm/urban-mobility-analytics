@@ -23,11 +23,11 @@
                       "Entity": "marts fact_trip"
                     }
                   },
-                  "Property": "Average Trip Duration"
+                  "Property": "Median Trip Duration"
                 }
               },
-              "queryRef": "marts fact_trip.Average Trip Duration",
-              "nativeQueryRef": "Average Trip Duration"
+              "queryRef": "marts fact_trip.Median Trip Duration",
+              "nativeQueryRef": "Median Trip Duration"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "marts fact_trip"
                   }
                 },
-                "Property": "Average Trip Duration"
+                "Property": "Median Trip Duration"
               }
             },
             "direction": "Descending"
@@ -68,7 +68,7 @@
             }
           },
           "selector": {
-            "metadata": "marts fact_trip.Average Trip Duration"
+            "metadata": "marts fact_trip.Median Trip Duration"
           }
         }
       ],
@@ -132,25 +132,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "false"
                 }
               }
             }

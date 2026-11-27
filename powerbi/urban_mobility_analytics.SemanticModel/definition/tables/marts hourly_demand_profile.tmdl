@@ -276,9 +276,9 @@ table 'marts hourly_demand_profile'
 		mode: import
 		source =
 				let
-				  Source = PostgreSQL.Database("localhost:5433", "mobility_db", [CreateNavigationProperties = false]),
+				  Source = ReportSource,
 				  #"Navigation 1" = Source{[Schema = "marts", Item = "hourly_demand_profile"]}[Data],
-				    #"Filtered Rows" = Table.SelectRows(#"Navigation 1", each ([ingestion_id] = 7)),
+				    #"Filtered Rows" = Table.SelectRows(#"Navigation 1", each ([ingestion_id] = ReportIngestion[ingestion_id])),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"period_year", Int64.Type}, {"period_month", Int64.Type}, {"pickup_hour", Int64.Type}})
 				in
 				  #"Changed Type"

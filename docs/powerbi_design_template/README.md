@@ -83,7 +83,7 @@ The goal is a professional urban analytics dashboard, not a decorative taxi-them
 
 - `NYC TAXI`: about **22 pt**, Segoe UI Semibold
 - `MOBILITY ANALYTICS`: about **11.5 pt**, Segoe UI Semibold
-- Context period such as `JANUARY 2025`: about **10.5 pt**, Segoe UI
+- Dataset label such as `YELLOW TAXI TRIPS`: about **10.5 pt**, Segoe UI
 - Keep visible left/top padding.
 
 ### Navigation
@@ -133,8 +133,7 @@ KPI cards, charts and matrix/heatmap share a common surface treatment:
 - Background: `#FFFFFF`
 - Border: subtle, approximately `#E1E3E7`
 - Rounded corners: approximately **10 px**
-- Shadow: enabled in the final dashboard to separate white surfaces from the gray canvas
-- Keep shadow treatment consistent across pages
+- Shadow: off. Use the border and gray canvas to define the visual edges
 
 The exact final implementation is preserved in the PBIR reference files.
 
@@ -164,18 +163,18 @@ Keep KPI values neutral because they do not represent good/bad states.
 Typical row:
 
 - Total Trips
-- Net Revenue
-- Average Trip Distance
-- Average Trip Duration
-- Average Speed
+- Net Recorded Trip Amount
+- Median Trip Distance
+- Median Trip Duration
+- Median Trip Speed
 
-`Total Trips` should remain a whole-number measure at model level so matrix values display correctly. If a card needs abbreviated output such as `3.48M`, apply `Display units = Millions` and decimal precision at the **card visual level**, not the measure level.
+`Total Trips` should remain a whole-number measure at model level to preserve exact trip counts. If a card needs abbreviated output such as `3.48M`, apply `Display units = Millions` and decimal precision at the **card visual level**, not the measure level.
 
 ## Revenue & Quality
 
-- Net Revenue → green
-- Total Tips → green
-- Average Revenue per Trip → neutral/dark
+- Net Recorded Trip Amount → green
+- Recorded Tips → green
+- Average Recorded Trip Amount → neutral/dark
 - Quality Flag Rate → amber
 - Negative Transaction Rate → red
 
@@ -188,22 +187,23 @@ Use taxi yellow for demand/time analysis.
 Examples:
 
 - Daily Trip Volume → taxi-yellow line
-- Hourly Demand Profile → taxi-yellow line
+- Average Trips per Day by Pickup Hour → taxi-yellow line
 - Trips by Vendor → taxi yellow
-- Trips by Day Period / Day of Week → yellow/amber family
+- Trips by Day Period / Average Trips per Day by Weekday → yellow/amber family
 
 ## Revenue
 
 Use revenue green for monetary measures:
 
-- Revenue by Payment Type
-- Revenue by Rate Code
+- Net Recorded Amount by Payment Type
+- Net Recorded Amount by Rate Code
 
 ## Quality
 
 Use warning/error semantics rather than brand yellow:
 
 - Quality Conditions → red family
+- Quality Flag Rate by Payment Type → amber
 
 ## Neutral categorical analysis
 
@@ -216,11 +216,11 @@ The heatmap represents **intensity**, not good/bad quality. Do not use a red/gre
 Final approach:
 
 - Format style: Gradient
-- Based on: `Total Trips`
+- Based on: `Average Daily Trips` within each selected weekday and hour
 - Minimum: Lowest value → `#FFF7CC`
 - Maximum: Highest value → `#D89B00`
 - **No center / midpoint**
-- `Total Trips` displayed as whole numbers
+- Daily averages displayed as whole numbers
 - Values centered
 - All 24 hour columns fit without horizontal scrolling
 - Row padding adjusted so the matrix uses the container height without a large empty lower area

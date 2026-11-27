@@ -43,7 +43,7 @@ table 'marts dim_vendor'
 		mode: import
 		source =
 				let
-				  Source = PostgreSQL.Database("localhost:5433", "mobility_db", [CreateNavigationProperties = false]),
+				  Source = ReportSource,
 				  #"Navigation 1" = Source{[Schema = "marts", Item = "dim_vendor"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(#"Navigation 1",{{"vendor_key", Int64.Type}})
 				in

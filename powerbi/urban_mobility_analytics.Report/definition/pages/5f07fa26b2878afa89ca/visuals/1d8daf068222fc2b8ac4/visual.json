@@ -42,11 +42,11 @@
                       "Entity": "marts fact_trip"
                     }
                   },
-                  "Property": "Net Revenue"
+                  "Property": "Net Recorded Trip Amount"
                 }
               },
-              "queryRef": "marts fact_trip.Net Revenue",
-              "nativeQueryRef": "Net Revenue"
+              "queryRef": "marts fact_trip.Net Recorded Trip Amount",
+              "nativeQueryRef": "Net Recorded Trip Amount"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "marts fact_trip"
                   }
                 },
-                "Property": "Net Revenue"
+                "Property": "Net Recorded Trip Amount"
               }
             },
             "direction": "Descending"
@@ -122,7 +122,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue by Payment Type'"
+                  "Value": "'Net Recorded Amount by Payment Type'"
                 }
               }
             },
@@ -149,25 +149,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomRight'"
+                  "Value": "false"
                 }
               }
             }
