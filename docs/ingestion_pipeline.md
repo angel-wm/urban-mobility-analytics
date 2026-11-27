@@ -1,6 +1,6 @@
 # Raw Ingestion Pipeline
 
-[🇪🇸 Ver guía en español](es/ingestion_pipeline.md)
+[Ver guía en español](es/ingestion_pipeline.md)
 
 ## Quick navigation
 

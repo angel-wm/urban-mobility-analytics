@@ -1,6 +1,6 @@
 # Data Quality Rules
 
-[🇪🇸 Ver guía en español](es/data_quality_rules.md)
+[Ver guía en español](es/data_quality_rules.md)
 
 ## Quick navigation
 

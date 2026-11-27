@@ -1,6 +1,6 @@
 # Dimensional Model
 
-[🇪🇸 Ver guía en español](es/dimensional_model.md)
+[Ver guía en español](es/dimensional_model.md)
 
 ## Quick navigation
 

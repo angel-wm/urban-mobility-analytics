@@ -1,6 +1,6 @@
 # Staging Taxi Trips Model
 
-[🇪🇸 Ver guía en español](es/staging_model.md)
+[Ver guía en español](es/staging_model.md)
 
 ## Quick navigation
 

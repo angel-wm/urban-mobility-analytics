@@ -1,6 +1,6 @@
 # Continuous Integration
 
-[🇪🇸 Ver guía en español](es/continuous_integration.md)
+[Ver guía en español](es/continuous_integration.md)
 
 ## Overview
 

@@ -1,6 +1,6 @@
 # Raw Data SQL Profile
 
-[🇪🇸 Ver guía en español](es/sql_raw_data_profile.md)
+[Ver guía en español](es/sql_raw_data_profile.md)
 
 ## Purpose
 

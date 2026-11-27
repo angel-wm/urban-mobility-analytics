@@ -1,6 +1,6 @@
 # Automated Tests
 
-[🇪🇸 Ver guía en español](es/automated_tests.md)
+[Ver guía en español](es/automated_tests.md)
 
 ## Overview
 

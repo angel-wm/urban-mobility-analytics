@@ -1,6 +1,6 @@
 # Power BI Design Template — NYC Taxi Analytics
 
-[🇪🇸 Ver guía en español](../es/powerbi_design_template/README.md)
+[Ver guía en español](../es/powerbi_design_template/README.md)
 
 This directory is a reusable **design reference kit** extracted from the final PBIR state of `urban-mobility-analytics`.
 
