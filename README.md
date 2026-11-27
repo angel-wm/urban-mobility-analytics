@@ -223,6 +223,18 @@ The documented setup commands use PowerShell syntax. Detailed model,
 quality-rule, testing, and optimization limitations remain in their respective
 technical documents so the README does not duplicate changing reference data.
 
+## License and data attribution
+
+Original project code and documentation are licensed under the [MIT License](LICENSE).
+Third-party data and resources retain their applicable terms, including the taxi
+trip data and Power BI resources supplied by Microsoft.
+
+The [development sample](data/sample/yellow_tripdata_2025-01_sample.parquet)
+contains a subset of the January 2025 Yellow Taxi trip records published by the
+New York City Taxi and Limousine Commission. The TLC data is outside the scope
+of the project's MIT license. See the [TLC source and data dictionary](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
+and the [NYC Open Data terms of use](https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje).
+
 ## Author
 
 Angel Miller — [@angel-wm](https://github.com/angel-wm)
