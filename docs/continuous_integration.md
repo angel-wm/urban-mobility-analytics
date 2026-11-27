@@ -1,5 +1,7 @@
 # Continuous Integration
 
+[🇪🇸 Ver guía en español](es/continuous_integration.md)
+
 ## Overview
 
 The project uses GitHub Actions to automatically validate code quality, unit

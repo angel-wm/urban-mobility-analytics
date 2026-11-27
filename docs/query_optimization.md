@@ -1,5 +1,7 @@
 # Query Optimization
 
+[🇪🇸 Ver guía en español](es/query_optimization.md)
+
 ## Quick navigation
 
 - [Scope](#scope)

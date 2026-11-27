@@ -1,5 +1,7 @@
 # Local Setup and Commands
 
+[🇪🇸 Ver guía en español](es/local_setup.md)
+
 This guide contains the reproducible local procedure and command reference that
 previously lived in the repository README. It is separated here so the README
 can remain an entry point while the complete operational steps stay available.

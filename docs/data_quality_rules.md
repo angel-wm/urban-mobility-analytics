@@ -1,5 +1,7 @@
 # Data Quality Rules
 
+[🇪🇸 Ver guía en español](es/data_quality_rules.md)
+
 ## Quick navigation
 
 - [Record classification](#1-record-classification)

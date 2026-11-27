@@ -1,5 +1,7 @@
 # Raw Data SQL Profile
 
+[🇪🇸 Ver guía en español](es/sql_raw_data_profile.md)
+
 ## Purpose
 
 This document summarizes the SQL profiling performed on the January 2025 NYC TLC Yellow Taxi data stored in `raw.taxi_trips`.

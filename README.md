@@ -1,5 +1,7 @@
 # Urban Mobility Analytics Pipeline
 
+[🇪🇸 Ver versión en español](README.es.md)
+
 [![CI](https://github.com/angel-wm/urban-mobility-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/angel-wm/urban-mobility-analytics/actions/workflows/ci.yml)
 
 An end-to-end data engineering and analytics portfolio project built on NYC

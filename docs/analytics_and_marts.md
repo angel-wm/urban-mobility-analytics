@@ -1,5 +1,7 @@
 # Analytics and Marts Models
 
+[🇪🇸 Ver guía en español](es/analytics_and_marts.md)
+
 ## Quick navigation
 
 - [Data flow](#data-flow)

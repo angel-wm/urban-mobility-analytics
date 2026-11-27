@@ -1,5 +1,7 @@
 # Dimensional Model
 
+[🇪🇸 Ver guía en español](es/dimensional_model.md)
+
 ## Quick navigation
 
 - [Overview](#overview)

@@ -1,5 +1,7 @@
 # Power BI Report
 
+[🇪🇸 Ver guía en español](es/power_bi_report.md)
+
 The [Power BI project](../powerbi/urban_mobility_analytics.pbip) opens in Power BI
 Desktop and imports data from the project's PostgreSQL database.
 
