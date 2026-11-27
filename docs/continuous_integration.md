@@ -31,7 +31,7 @@ The workflow contains two independent jobs.
 
 ### Quality and unit tests
 
-The `quality-and-unit` job runs on Ubuntu and uses Python 3.12.10.
+The `quality-and-unit` job runs on Ubuntu 24.04 and uses Python 3.12.10.
 
 It performs:
 
@@ -56,7 +56,7 @@ The current default suite contains 33 unit tests.
 
 ### PostgreSQL integration tests
 
-The `integration` job runs independently on Ubuntu with a PostgreSQL 17
+The `integration` job runs independently on Ubuntu 24.04 with a PostgreSQL 17
 service container.
 
 The database is ephemeral and exists only for the duration of the GitHub
@@ -132,7 +132,8 @@ GitHub Actions installs Python dependencies from:
 This provides deterministic package versions for the CI environment instead
 of resolving new versions on every workflow execution.
 
-The validated CI environment uses Python 3.12.10.
+Both CI jobs pin Ubuntu 24.04 to use the Python 3.12.10 build available for
+that runner image.
 
 ## Validation Results
 

@@ -15,7 +15,7 @@ permissions:
 jobs:
   quality-and-unit:
     name: Quality and unit tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Check out repository
@@ -42,7 +42,7 @@ jobs:
 
   integration:
     name: PostgreSQL integration tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     env:
       POSTGRES_DB: mobility_ci
