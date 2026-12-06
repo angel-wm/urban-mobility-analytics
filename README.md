@@ -2,7 +2,7 @@
 
 [Ver versión en español](README.es.md)
 
-[![CI](https://github.com/angel-wm/urban-mobility-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/angel-wm/urban-mobility-analytics/actions/workflows/ci.yml)
+[![CI on main](https://github.com/angel-wm/urban-mobility-analytics/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/angel-wm/urban-mobility-analytics/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![Latest GitHub release](https://img.shields.io/github/v/release/angel-wm/urban-mobility-analytics?logo=github)](https://github.com/angel-wm/urban-mobility-analytics/releases/latest) [![Python 3.12 tested in CI](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](.github/workflows/ci.yml) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 An end-to-end data engineering and analytics portfolio project built on NYC
 Yellow Taxi trip data using Python, PostgreSQL, Docker, SQL, pytest, GitHub
