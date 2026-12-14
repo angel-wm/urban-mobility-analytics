@@ -15,6 +15,8 @@ a Power BI reporting layer. It is most useful to readers evaluating an
 end-to-end analytics project or looking for implementation evidence for a
 similar data pipeline.
 
+**Status: Complete and published.** The January 2025 pipeline includes ingestion, SQL modeling and optimization, pytest checks, GitHub Actions and the Power BI dashboard.
+
 ## What this project demonstrates
 
 - Idempotent Parquet ingestion with execution metadata and row-count checks.
