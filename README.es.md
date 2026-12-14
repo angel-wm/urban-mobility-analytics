@@ -6,6 +6,8 @@
 
 Proyecto de portafolio de ingeniería y análisis de datos de principio a fin. Usa registros de viajes de taxis amarillos de Nueva York, Python, PostgreSQL, Docker, SQL, pytest, GitHub Actions y Power BI.
 
+**Estado: terminado y publicado.** El análisis de los viajes de enero de 2025 incluye ingesta, modelado y optimización en SQL, pruebas con pytest, GitHub Actions y el panel de Power BI.
+
 ## Qué demuestra el proyecto
 
 - Ingesta idempotente de archivos Parquet con registro de ejecuciones y conciliación de filas.
