@@ -8,6 +8,8 @@ Proyecto de portafolio de ingeniería y análisis de datos de principio a fin. U
 
 **Estado: terminado y publicado.** El análisis de los viajes de enero de 2025 incluye ingesta, modelado y optimización en SQL, pruebas con pytest, GitHub Actions y el panel de Power BI.
 
+[Inicio rápido](#inicio-rápido) · [Dashboard de Power BI](#dashboard-de-power-bi) · [Arquitectura](#arquitectura)
+
 ## Qué demuestra el proyecto
 
 - Ingesta idempotente de archivos Parquet con registro de ejecuciones y conciliación de filas.
@@ -70,7 +72,7 @@ La capa `staging` estandariza valores y añade indicadores de calidad. Las vista
 
 ## Inicio rápido
 
-Estos comandos de PowerShell ejecutan las pruebas unitarias. Para reconstruir PostgreSQL y ejecutar las pruebas de integración, sigue la [guía de instalación local](docs/es/local_setup.md).
+Para ejecutar las pruebas unitarias, usa Git, PowerShell y Python 3.12 (la versión comprobada en CI). Este paso no requiere Docker ni PostgreSQL.
 
 ```powershell
 git clone https://github.com/angel-wm/urban-mobility-analytics.git
@@ -81,6 +83,8 @@ python -m pip install --upgrade pip
 pip install -r requirements-lock.txt
 python -m pytest -v
 ```
+
+Las pruebas unitarias deberían terminar sin fallos. Esta ejecución excluye las pruebas de integración con PostgreSQL. Para reconstruir la base de datos y ejecutar esas pruebas, sigue la [guía de instalación local](docs/es/local_setup.md).
 
 ## Documentación en español
 
