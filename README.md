@@ -8,12 +8,7 @@ An end-to-end data engineering and analytics portfolio project built on NYC
 Yellow Taxi trip data using Python, PostgreSQL, Docker, SQL, pytest, GitHub
 Actions, and Power BI.
 
-The repository demonstrates how raw trip records move through reproducible
-ingestion, explicit data-quality classification, analytical and dimensional
-models, query optimization, automated validation, continuous integration, and
-a Power BI reporting layer. It is most useful to readers evaluating an
-end-to-end analytics project or looking for implementation evidence for a
-similar data pipeline.
+[Quick start](#quick-start) · [Power BI dashboard](#power-bi-dashboard) · [Architecture](#architecture)
 
 **Status: Complete and published.** The January 2025 pipeline includes ingestion, SQL modeling and optimization, pytest checks, GitHub Actions and the Power BI dashboard.
 
@@ -37,7 +32,6 @@ similar data pipeline.
 | Fact table | 3,480,226 rows, including the sample and complete monthly ingestion |
 | Automated tests | 33 unit tests and 9 PostgreSQL integration tests |
 | Power BI | Three analytical report pages |
-| Core pipeline status | Ingestion, staging, analytics, marts, dimensional model, optimization, tests, CI, and dashboard complete |
 
 The complete source Parquet file is not version-controlled. The small
 development sample is included so the database model and CI path can be
@@ -77,8 +71,7 @@ for the sample and full-month refresh paths.
 
 ## Quick start
 
-For the fastest local verification path, run the default test suite. These
-commands use PowerShell syntax.
+Use Git, PowerShell and Python 3.12 (the version tested in CI) to run the unit tests. Docker and PostgreSQL are unnecessary for this step.
 
 ```powershell
 git clone https://github.com/angel-wm/urban-mobility-analytics.git
@@ -93,7 +86,7 @@ pip install -r requirements-lock.txt
 python -m pytest -v
 ```
 
-The default suite does not require PostgreSQL. To reconstruct the database from
+Expect the unit tests to pass with no failures. This run excludes PostgreSQL integration tests. To reconstruct the database from
 the version-controlled sample, build every SQL layer, and run integration
 validation, follow [Local Setup and Commands](docs/local_setup.md).
 
@@ -206,17 +199,7 @@ urban-mobility-analytics/
 
 ## Completed scope
 
-- Repository and local environment.
-- Dockerized PostgreSQL.
-- Initial data exploration.
-- Raw ingestion and idempotent processing.
-- SQL exploration and profiling.
-- Staging transformations and data-quality flags.
-- Dimensional model and analytical marts.
-- Query optimization.
-- Automated unit and integration tests.
-- Power BI dashboard.
-- Continuous integration.
+The January 2025 pipeline is complete. See the [project snapshot](#project-snapshot) for coverage and the [documentation map](#documentation-map) for implementation evidence.
 
 ## Dataset and limitations
 
